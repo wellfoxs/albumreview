@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisador de Álbuns</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/color-thief/2.3.0/color-thief.min.js"></script>
+    <!-- Adicionando html2canvas para gerar a imagem da página -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <p class="ai-studio-tag">made by well with Google AI Studio</p>
+        <h1>Analisador de Álbuns</h1>
+
+        <div class="album-info">
+            <label for="albumName">Nome do Álbum:</label>
+            <input type="text" id="albumName" placeholder="Digite o nome do álbum">
+            <label for="albumAverage">Média das Notas:</label>
+            <span id="albumAverage">--</span>
+        </div>
+
+        <div class="cover-upload">
+            <label for="albumCover">Capa do Álbum:</label>
+            <input type="file" id="albumCover" accept="image/*">
+            <img id="coverPreview" src="#" alt="Prévia da Capa" style="display: none;">
+        </div>
+
+        <h2>Músicas</h2>
+        <div id="songsList">
+            <!-- Músicas serão adicionadas aqui via JavaScript -->
+        </div>
+
+        <div class="song-actions">
+            <button id="addSong">Adicionar Música</button>
+        </div>
+
+        <button id="generateReview">Gerar Análise</button>
+
+        <div id="reviewOutput" class="review-output" style="display: none;">
+            <div class="review-header">
+                <img id="outputCover" src="#" alt="Capa do Álbum">
+                <div class="header-text">
+                    <h3 id="outputAlbumName"></h3>
+                    <p><span id="outputAlbumAverage"></span></p>
+                </div>
+            </div>
+            <div class="tracklist-section">
+                <h4>Tracklist</h4>
+                <ul id="outputSongsList"></ul>
+            </div>
+            <!-- Novo botão para gerar imagem -->
+            <button id="downloadImage" class="download-button">Baixar Imagem da Análise</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

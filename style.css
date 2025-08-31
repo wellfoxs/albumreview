@@ -1,0 +1,391 @@
+:root {
+    --spotify-green: #1DB954;
+    --spotify-dark: #121212;
+    --spotify-light-dark: #282828;
+    --spotify-text-light: #b3b3b3;
+    --spotify-text-white: #ffffff;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif; /* Usando Montserrat */
+    background-color: var(--spotify-dark);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    color: var(--spotify-text-white);
+}
+
+.container {
+    background-color: var(--spotify-light-dark);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    width: 100%;
+    max-width: 800px; /* Aumenta a largura */
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative; /* Para posicionar a tag AI Studio */
+}
+
+/* AI Studio Tag */
+.ai-studio-tag {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    color: var(--spotify-text-light);
+    font-size: 0.85em;
+    font-weight: 400;
+    opacity: 0.7;
+    z-index: 10; /* Garante que fique acima de outros elementos */
+}
+
+h1, h2, h3, h4 {
+    color: var(--spotify-text-white);
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 700; /* Negrito para títulos */
+}
+
+label {
+    color: var(--spotify-text-light);
+    font-weight: 600;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="file"] {
+    background-color: var(--spotify-dark);
+    color: var(--spotify-text-white);
+    border: 1px solid var(--spotify-light-dark);
+    padding: 12px;
+    border-radius: 4px;
+    font-size: 1em;
+    width: auto; /* Ajuste para não quebrar o layout */
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="file"]:focus {
+    outline: none;
+    border-color: var(--spotify-green);
+    box-shadow: 0 0 0 2px rgba(29, 185, 84, 0.5);
+}
+
+/* Album Info */
+.album-info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+}
+
+.album-info label:first-of-type {
+    flex-basis: 100px;
+}
+
+.album-info input[type="text"] {
+    flex-grow: 1;
+}
+
+.album-info label:last-of-type {
+    margin-left: 20px;
+}
+
+.album-info #albumAverage {
+    font-weight: 700;
+    font-size: 1.2em;
+    color: var(--spotify-green);
+    min-width: 50px;
+    text-align: center;
+    background-color: var(--spotify-dark);
+    padding: 8px 12px;
+    border-radius: 4px;
+}
+
+/* Cover Upload */
+.cover-upload {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    border: 2px dashed var(--spotify-text-light);
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.cover-upload input[type="file"] {
+    border: none;
+    padding: 0;
+    background: none;
+}
+
+#coverPreview {
+    max-width: 200px;
+    max-height: 200px;
+    border: 2px solid var(--spotify-green);
+    border-radius: 8px;
+    object-fit: cover;
+    margin-top: 10px;
+}
+
+/* Song List */
+#songsList {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.song-item {
+    background-color: var(--spotify-dark);
+    border-radius: 6px;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #333;
+}
+
+.song-item label {
+    font-weight: 400;
+    color: var(--spotify-text-light);
+    flex-shrink: 0;
+}
+
+.song-item input[type="text"] {
+    flex-grow: 1;
+    min-width: 150px;
+}
+
+.song-item input[type="number"] {
+    width: 60px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.song-item button {
+    background-color: #e20000; /* Vermelho mais vibrante para remover */
+    color: var(--spotify-text-white);
+    border: none;
+    padding: 8px 12px;
+    border-radius: 20px; /* Botão mais arredondado */
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.song-item button:hover {
+    background-color: #ff0000;
+}
+
+/* Buttons */
+button#addSong, button#generateReview {
+    background-color: var(--spotify-green);
+    color: var(--spotify-text-white);
+    border: none;
+    padding: 12px 20px;
+    border-radius: 25px; /* Botões arredondados */
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: 700;
+    width: 100%;
+    margin-top: 20px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    letter-spacing: 0.5px;
+}
+
+button#addSong:hover, button#generateReview:hover {
+    background-color: #1ed760; /* Verde um pouco mais claro */
+    transform: translateY(-2px);
+}
+
+/* Review Output Section */
+.review-output {
+    margin-top: 40px;
+    padding-top: 30px;
+    background-color: var(--spotify-light-dark);
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+    position: relative;
+    overflow: hidden; /* Para o gradiente */
+    z-index: 1; /* Garante que o conteúdo fique acima do gradiente */
+    display: flex; /* Adiciona display flex para organizar o botão */
+    flex-direction: column; /* Organiza em coluna */
+    align-items: center; /* Centraliza itens */
+}
+
+.review-output::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 300px; /* Altura do gradiente */
+    background: linear-gradient(to bottom, var(--gradient-start-color, #333), transparent);
+    z-index: -1; /* Fica atrás do conteúdo */
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+
+.review-header {
+    display: flex;
+    flex-direction: column; /* Altera para coluna no topo */
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 30px;
+    padding: 0 20px;
+    text-align: center;
+    position: relative; /* Para o z-index */
+    z-index: 2; /* Garante que os elementos fiquem acima do pseudo-elemento */
+}
+
+.review-header img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); /* Sombra mais pronunciada */
+}
+
+.review-header .header-text h3 {
+    margin: 15px 0 5px 0;
+    font-size: 2.2em;
+    font-weight: 700;
+    text-align: center;
+}
+
+.review-header .header-text p {
+    margin: 0;
+    font-size: 1.3em;
+    color: var(--spotify-green); /* Cor para a nota */
+    font-weight: 700; /* Negrito para a nota */
+}
+.review-header .header-text p span {
+    /* Não precisa mais de span dentro de p para cor, já que o p inteiro é verde */
+}
+
+.tracklist-section {
+    padding: 0 30px 30px 30px;
+    position: relative;
+    z-index: 2;
+    width: 100%; /* Garante que o tracklist ocupe a largura total */
+    box-sizing: border-box; /* Inclui padding na largura */
+}
+
+.tracklist-section h4 {
+    text-align: left;
+    margin-bottom: 15px;
+    font-size: 1.5em;
+    font-weight: 700;
+    color: var(--spotify-text-white);
+}
+
+#outputSongsList {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#outputSongsList li {
+    background-color: var(--spotify-dark);
+    padding: 12px 15px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--spotify-text-light);
+    font-weight: 400;
+    transition: background-color 0.2s ease;
+}
+
+#outputSongsList li:hover {
+    background-color: #333;
+}
+
+#outputSongsList li span:last-child {
+    font-weight: 600;
+    color: var(--spotify-green);
+    font-size: 1.1em;
+}
+
+/* Estilo para o botão de download de imagem */
+.download-button {
+    background-color: #007bff; /* Azul vibrante */
+    color: var(--spotify-text-white);
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 600;
+    margin: 30px auto; /* Centraliza e adiciona margem */
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3);
+}
+
+.download-button:hover {
+    background-color: #0056b3; /* Azul mais escuro no hover */
+    transform: translateY(-2px);
+}
+
+
+/* Responsividade */
+@media (max-width: 600px) {
+    .container {
+        padding: 20px;
+    }
+    h1 {
+        font-size: 1.8em;
+    }
+    .album-info, .song-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .album-info input[type="text"],
+    .album-info #albumAverage,
+    .song-item input[type="text"],
+    .song-item input[type="number"] {
+        width: 100%;
+        margin-top: 5px;
+    }
+    .album-info label:last-of-type {
+        margin-left: 0;
+        margin-top: 10px;
+    }
+    .review-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .review-header img {
+        width: 150px;
+        height: 150px;
+    }
+    .review-header .header-text h3 {
+        font-size: 1.8em;
+    }
+    .review-header .header-text p {
+        font-size: 1.1em;
+    }
+    .tracklist-section h4 {
+        font-size: 1.3em;
+    }
+    .ai-studio-tag {
+        top: 10px;
+        right: 10px;
+        font-size: 0.75em;
+    }
+    .download-button {
+        padding: 10px 20px;
+        font-size: 0.9em;
+    }
+}
